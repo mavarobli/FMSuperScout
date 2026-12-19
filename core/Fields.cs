@@ -62,6 +62,21 @@ internal sealed class Fields
     // ptr → 15 bytes (1..20): voorkeur per functiegroep, hoogste = FM's "Voorkeursbaan".
     // Gepind 04-11-2026 op FM27 (zie Dumper.ReadJobPrefs); op FM26 niet geverifieerd.
     public uint PERO_JOB_PREFS { get; private set; } = 0xD0;
+    // Home-grown/opleiding (pero.Ppdt): ptr → container met een vector van 16-byte
+    // relatie-records [begin,end) op +0x00/+0x08. Record: qword object-pointer op +0x00,
+    // byte objecttype (1 club, 2 land) op +0x0A, byte relatietype (70 = getraind in land,
+    // 72 = getraind bij club) op +0x0B, byte homeGrownType (1..6) op +0x0C. Uit de
+    // gedecodeerde CE-tabel (enablePlayerEligibility/addPersonEligibilityDialog).
+    public uint PERO_ELIGIBILITY { get; private set; } = 0x78;
+    public uint ELIG_REL_BEGIN { get; private set; } = 0x00;
+    public uint ELIG_REL_END { get; private set; } = 0x08;
+    public uint ELIG_REL_OBJ_TYPE { get; private set; } = 0x0A;
+    public uint ELIG_REL_TYPE { get; private set; } = 0x0B;
+    public uint ELIG_REL_HOMEGROWN { get; private set; } = 0x0C;
+    public byte REL_OBJ_CLUB { get; private set; } = 1;
+    public byte REL_OBJ_NATION { get; private set; } = 2;
+    public byte REL_TRAINED_IN_NATION { get; private set; } = 70;
+    public byte REL_TRAINED_AT_CLUB { get; private set; } = 72;
 
     // Verborgen persoonlijkheid (pero.Pada), bytes 1..20:
     public uint PERO_ADAPTABILITY { get; private set; } = 0x70;
@@ -111,6 +126,7 @@ internal sealed class Fields
     public uint CLUB_TEAMS_END { get; private set; } = 0x20;
     public uint CLUB_NAME { get; private set; } = 0xC0;        // indirecte string (cluo.Cnam)
     public uint CLUB_SHORT_NAME { get; private set; } = 0xC8;  // indirecte string (cluo.Csnm)
+    public uint CLUB_NATION { get; private set; } = 0xD8;      // ptr → land (cluo.Cnti, 216)
     public uint TEAM_TYPE { get; private set; } = 0x28;        // byte: 0 = 1e elftal, ~3 = reserves, ≥10 = jeugd
     public uint TEAM_CLUB { get; private set; } = 0x30;        // ptr → club (teao.Tclu)
     public uint TEAM_PLAYERS_BEGIN { get; private set; } = 0x38;
