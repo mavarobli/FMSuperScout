@@ -5,6 +5,15 @@ new release is built, so the Unreleased section below is what the next release s
 
 ## [Unreleased]
 
+### Added
+- **Home-grown filters.** Read FM's own trained-at-club and trained-in-nation relations
+  (`person+0x78`: club/nation, relationship type 70/72 and the home-grown rule 1–6), plus the
+  current club's nation. The new "Home-grown" filter section can filter players trained at
+  their current club (HGC), trained in their current club's nation (HGN), trained at your own
+  club (for buying back former academy players), or trained in a chosen nation (e.g. England).
+  A rule selector narrows to FM's 3-years-15–21 quota rule or the other home-grown rules.
+  Old dumps hide the section; fresh data with the updated reader fills it.
+
 ## [1.7.4] - 2026-11-20
 
 FM 27.1 support and a fix for "Access to the path is denied" scans.

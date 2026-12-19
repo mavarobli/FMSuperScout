@@ -194,3 +194,62 @@ test('dealInvolvesMe: van, naar of eigendom van mijn club', () => {
   assert.ok(!M.dealInvolvesMe({ club: 'Mallorca', transferTo: 'Barcelona' }, my));
   assert.ok(!M.dealInvolvesMe({ club: 'Mallorca', transferTo: 'Barcelona' }, ''));
 });
+
+// ---------- home-grown / opleiding ----------
+// De plugin dumpt FM's opleidingsrelaties per speler: trainedClubs/trainedNations met
+// homeGrownType 1..6, en clubNat/clubNatId van de huidige club. Deze tests dekken de
+// filter-semantiek zonder browser (de UI roept dezelfde helpers aan).
+const hgPlayer = (over = {}) => player({
+  club: 'Feyenoord', clubNat: 'Engeland', clubNatId: 765,
+  trainedClubs: [{ name: 'Feyenoord', type: 1 }, { name: 'Sparta Rotterdam', type: 3 }],
+  trainedNations: [{ name: 'Engeland', id: 765, type: 1 }, { name: 'Nederland', id: 0, type: 2 }],
+  ...over,
+});
+
+test('home-grown: HGC matcht huidige club en gekozen regel', () => {
+  const p = hgPlayer();
+  assert.ok(M.isHomeGrownAtClub(p));
+  assert.ok(M.isHomeGrownAtClub(p, 1));
+  assert.ok(!M.isHomeGrownAtClub(p, 3));      // type 3 hoort bij andere club
+  assert.ok(!M.isHomeGrownAtClub(player({ club: 'Feyenoord', trainedClubs: [{ name: 'Ajax', type: 1 }] })));
+  assert.ok(M.isHomeGrownAtClub({ club: 'Feyenoord', trainedClubs: ['Feyenoord'] }));   // eenvoudig/oud formaat
+});
+
+test('home-grown: HGN matcht land van huidige club via naam of nation-ID', () => {
+  const p = hgPlayer();
+  assert.ok(M.isHomeGrownInNation(p));
+  assert.ok(M.isHomeGrownInNation(p, 1));
+  assert.ok(!M.isHomeGrownInNation(p, 2));
+  // Zelfde land via ID, ook als de naam in een andere taal is gedumpt.
+  assert.ok(M.isHomeGrownInNation({ clubNat: 'Angleterre', clubNatId: 765, trainedNations: [{ name: 'England', id: 765, type: 1 }] }));
+  assert.ok(!M.isHomeGrownInNation({ trainedNations: [{ name: 'Engeland', id: 765, type: 1 }] }));
+  assert.ok(!M.isHomeGrownInNation(player({})));
+});
+
+test('home-grown: trainedInNation zoekt op landnaam en vertaling', () => {
+  const p = hgPlayer();
+  assert.ok(M.trainedInNation(p, 'engeland'));
+  assert.ok(M.trainedInNation(p, 'england'));   // vertaaltabel op nation-ID
+  assert.ok(M.trainedInNation(p, 'neder', 2));
+  assert.ok(!M.trainedInNation(p, 'neder', 1));
+  assert.ok(!M.trainedInNation(p, 'frankrijk'));
+});
+
+test('home-grown: trainedAtClub vindt ex-academiespelers voor terugkoop', () => {
+  const p = hgPlayer({ club: 'AZ', trainedClubs: [{ name: 'Feyenoord', type: 1 }] });
+  assert.ok(M.trainedAtClub(p, 'feyenoord', 0));
+  assert.ok(M.trainedAtClub(p, 'Feyenoord', 1));
+  assert.ok(!M.trainedAtClub(p, 'Feyenoord', 2));
+  assert.ok(!M.isHomeGrownAtClub(p));            // huidige club AZ staat er niet in
+  assert.ok(!M.trainedAtClub(p, ''));
+});
+
+test('home-grown: oude dumps zonder opleidingsvelden vallen veilig terug', () => {
+  const old = player();
+  assert.ok(!M.isHomeGrownAtClub(old));
+  assert.ok(!M.isHomeGrownInNation(old));
+  assert.ok(!M.trainedAtClub(old, 'Testclub'));
+  assert.ok(!M.trainedInNation(old, 'England'));
+  assert.ok(!M.hasHomeGrownData());
+  assert.ok(M.hasHomeGrownData([hgPlayer()]));
+});

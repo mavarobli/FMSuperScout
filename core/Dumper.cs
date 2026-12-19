@@ -472,6 +472,7 @@ internal static class Dumper
         var mgrAddrs = new HashSet<ulong>();
         foreach (var mg in managers) { mgrAddrs.Add(mg.obj); mgrAddrs.Add(mg.person); }
         var squadClub = new Dictionary<uint, (string club, int tt, int rep, string div)>();
+        var clubNations = new Dictionary<string, (string name, uint id)>(StringComparer.OrdinalIgnoreCase);
         MultiClub = new HashSet<uint>();
         MultiClubSample = new List<string>();
         DiagMyTeam = 0;
@@ -479,6 +480,8 @@ internal static class Dumper
         {
             string cname = ClubNameOf(mem, club);
             if (cname == null) continue;
+            var clubNation = ReadClubNation(mem, club);
+            if (clubNation.name != null || clubNation.id != 0) clubNations[cname] = clubNation;
             ulong tb = mem.Ptr(club + F.CLUB_TEAMS_BEGIN), te = mem.Ptr(club + F.CLUB_TEAMS_END);
             if (tb == 0 || te <= tb) continue;
             ulong teamCount = (te - tb) / 8;
@@ -530,6 +533,11 @@ internal static class Dumper
         {
             string cname = ClubNameOf(mem, club);
             if (cname == null) continue;
+            if (!clubNations.ContainsKey(cname))
+            {
+                var clubNation = ReadClubNation(mem, club);
+                if (clubNation.name != null || clubNation.id != 0) clubNations[cname] = clubNation;
+            }
             ulong tb2 = mem.Ptr(club + F.CLUB_TEAMS_BEGIN), te2 = mem.Ptr(club + F.CLUB_TEAMS_END);
             if (tb2 == 0 || te2 <= tb2 || (te2 - tb2) % 8 != 0) continue;
             long tcnt2 = (long)((te2 - tb2) / 8);
@@ -583,7 +591,14 @@ internal static class Dumper
         // Koppel clubs aan spelers (squad wint; anders blijft contract-keten-fallback staan).
         foreach (var p in players.Values)
             if (squadClub.TryGetValue(p.Uid, out var sc))
-            { p.Club = sc.club; if (sc.rep > 0) p.ClubRep = sc.rep; if (sc.div != null) p.Div = sc.div; p.TeamType = sc.tt; }
+            {
+                p.Club = sc.club; if (sc.rep > 0) p.ClubRep = sc.rep; if (sc.div != null) p.Div = sc.div; p.TeamType = sc.tt;
+                if (clubNations.TryGetValue(sc.club, out var cn))
+                {
+                    if (cn.name != null) p.ClubNation = cn.name;
+                    if (cn.id != 0) p.ClubNationId = cn.id;
+                }
+            }
 
         Dumper.LinkedViaSquad = squadClub.Count;
 
@@ -774,6 +789,8 @@ internal static class Dumper
         e.PersonAddr = person;
         e.PlAddr = pl;
         e.Gender = (m.U8(db + (ulong)F.PERO_GENDER) & F.GENDER_FEMALE_BIT) != 0 ? 1 : 0;
+        (e.ClubNation, e.ClubNationId) = ResolveClubNation(m, person);
+        ReadEligibility(m, person, e);
         var (cname, crep, cdiv) = ResolveClub(m, person);
         e.Club = cname; e.ClubRep = crep; e.Div = cdiv;
         // Moederclub = club uit het volledige contract (person+0xA8→team→club). Voor verhuurde
@@ -880,9 +897,16 @@ internal static class Dumper
     {
         ulong nat = m.Ptr(person + F.PERO_NATION);
         if (nat == 0) return new List<string>();
+        string s = NationNameOf(m, nat);
+        return s == null ? new List<string>() : new List<string> { s };
+    }
+
+    private static string NationNameOf(MemScan m, ulong nat)
+    {
+        if (nat == 0) return null;
         string s = m.IndirectString(nat + F.NATION_SHORT_NAME)
                  ?? m.IndirectString(nat + F.NATION_NAME);
-        return s == null ? new List<string>() : new List<string> { s };
+        return string.IsNullOrEmpty(s) ? null : s;
     }
 
     // Taalonafhankelijk land-ID: de DB-UID in de objectheader van het nation-object
@@ -892,9 +916,72 @@ internal static class Dumper
     private static uint ReadNationId(MemScan m, ulong person)
     {
         ulong nat = m.Ptr(person + F.PERO_NATION);
-        if (nat == 0) return 0;
+        return nat == 0 ? 0 : NationIdOf(m, nat);
+    }
+
+    private static uint NationIdOf(MemScan m, ulong nat)
+    {
         uint id = m.U32(nat + (ulong)F.OBJ_DUNI);
         return id == 0xFFFFFFFF ? 0 : id;
+    }
+
+    // Land van de club: club + 0xD8 (cluo.Cnti) → nation-object. De huidige club is de
+    // contract-club; de squad-walk overschrijft die voor spelers in een selectie en werkt
+    // ClubNation daarna bij via de clubnaam-tabel.
+    private static (string name, uint id) ReadClubNation(MemScan m, ulong club)
+    {
+        if (club == 0) return (null, 0);
+        ulong nat = m.Ptr(club + F.CLUB_NATION);
+        if (nat == 0) return (null, 0);
+        return (NationNameOf(m, nat), NationIdOf(m, nat));
+    }
+
+    private static (string name, uint id) ResolveClubNation(MemScan m, ulong person)
+    {
+        ulong con = m.Ptr(person + F.PERO_FULL_CONTRACT);
+        if (con == 0) return (null, 0);
+        ulong team = m.Ptr(con + F.CON_TEAM);
+        if (team == 0) return (null, 0);
+        return ReadClubNation(m, m.Ptr(team + F.TEAM_CLUB));
+    }
+
+    // Opleidingsrelaties uit [person+0x78] → vector van 16-byte records. Alleen de twee
+    // home-grown-relaties zijn interessant: "Trained at Club" (72) en "Trained in Nation"
+    // (70). De records zijn dezelfde die FM's eigen opleidings-/quotumregels voeden.
+    private static void ReadEligibility(MemScan m, ulong person, Person e)
+    {
+        ulong con = m.Ptr(person + F.PERO_ELIGIBILITY);
+        if (con == 0) return;
+        ulong begin = m.Ptr(con + F.ELIG_REL_BEGIN);
+        ulong end = m.Ptr(con + F.ELIG_REL_END);
+        if (begin == 0 || end <= begin) return;
+        ulong bytes = end - begin;
+        if (bytes % 16 != 0 || bytes > 16UL * 256) return;
+        int count = (int)(bytes / 16);
+        for (int i = 0; i < count; i++)
+        {
+            ulong rec = begin + (ulong)i * 16;
+            ulong obj = m.Ptr(rec);
+            byte objType = m.U8(rec + F.ELIG_REL_OBJ_TYPE);
+            byte relType = m.U8(rec + F.ELIG_REL_TYPE);
+            byte hgType = m.U8(rec + F.ELIG_REL_HOMEGROWN);
+            if (obj == 0 || hgType is < 1 or > 6) continue;
+            if (relType == F.REL_TRAINED_AT_CLUB && objType == F.REL_OBJ_CLUB)
+            {
+                string name = ClubNameOf(m, obj);
+                if (name == null) continue;
+                var item = (name, (int)hgType);
+                if (!e.TrainedClubs.Contains(item)) e.TrainedClubs.Add(item);
+            }
+            else if (relType == F.REL_TRAINED_IN_NATION && objType == F.REL_OBJ_NATION)
+            {
+                string name = NationNameOf(m, obj);
+                uint id = NationIdOf(m, obj);
+                if (name == null && id == 0) continue;
+                var item = (name ?? "", (int)hgType, id);
+                if (!e.TrainedNations.Contains(item)) e.TrainedNations.Add(item);
+            }
+        }
     }
 
     // Huidige club via de brondata-keten (authoritatief, uit gedecompileerde CE-tabel):
@@ -1324,6 +1411,34 @@ internal static class Dumper
             if (p.OwnerTeamType >= 0) j.Prop("ownerTeamType", p.OwnerTeamType);   // elftal bij de moederclub
         }
         j.Prop("div", p.Div);
+        // Opleiding/home-grown alleen emitten als FM relaties heeft; oude dumps en
+        // spelers zonder relaties blijven veld-loos (de app toont de filters dan niet).
+        if (isPlayer)
+        {
+            if (p.TrainedClubs.Count > 0)
+            {
+                j.Key("trainedClubs"); j.BeginArr();
+                foreach (var (name, type) in p.TrainedClubs)
+                { j.BeginObj(); j.Prop("name", name); j.Prop("type", type); j.EndObj(); }
+                j.EndArr();
+            }
+            if (p.TrainedNations.Count > 0)
+            {
+                j.Key("trainedNations"); j.BeginArr();
+                foreach (var (name, type, id) in p.TrainedNations)
+                {
+                    j.BeginObj(); j.Prop("name", name); j.Prop("type", type);
+                    if (id != 0) j.Prop("id", id);
+                    j.EndObj();
+                }
+                j.EndArr();
+            }
+            if (!string.IsNullOrEmpty(p.ClubNation))
+            {
+                j.Prop("clubNat", p.ClubNation);
+                if (p.ClubNationId != 0) j.Prop("clubNatId", p.ClubNationId);
+            }
+        }
         // Gender alleen emitten als vrouw (bij "vrouwenvoetbal meenemen"); mannen blijven veld-loos.
         if (p.Gender == 1) j.Prop("gender", 1);
         j.Prop("ca", p.Ca);
@@ -1509,6 +1624,10 @@ internal sealed class Person
     public uint NatId;          // DB-UID van het (eerste) land — taalonafhankelijk (issue #15)
     public int JobId;           // functie-byte uit het contract — taalonafhankelijk
     public string Club;
+    public string ClubNation;   // land van de huidige club (cluo.Cnti), voor HGN-filter
+    public uint ClubNationId;   // DB-UID van dat land — taalonafhankelijk
+    public List<(string name, int type)> TrainedClubs = new();   // relatie 72, homeGrownType 1..6
+    public List<(string name, int type, uint id)> TrainedNations = new(); // relatie 70
     public string OwnerClub;    // moederclub (volledig contract); ≠ Club bij huur
     public string Div;
     public int Gender;          // 0 = man, 1 = vrouw
