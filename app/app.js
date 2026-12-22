@@ -185,6 +185,8 @@ const I18N = {
     metaHint: 'Gewogen gemiddelde (1-20) van de attributen die volgens FM-Arena\'s match-engine-tests wedstrijden winnen; Snelheid en Versnelling tellen veruit het zwaarst. Keepers: eigen weging uit de keeperstest (Reflexen, Behendigheid).\n\n15+ elite, 13-15 sterk, 11-13 degelijk. Bij gelijke CA presteert de hoogste Meta meestal beter.',
     metaPaHint: 'Dezelfde meta-weging, toegepast op de attributen die hij op zijn potentieel (PA) naar verwachting haalt. Projectie volgt het groeiprofiel van zijn positiegroep; fysieke groei stopt na 23.\n\nUitontwikkeld = gelijk aan Meta. Sorteer hierop voor de meta-toppers van morgen.',
     verWarn: 'FM-versie {v} gedetecteerd; de uitlezing is geijkt op {s}.x. Data mogelijk onbetrouwbaar tot een update van FMSuperScout.',
+    verWarnFailed: 'FM-versie {v} gedetecteerd; de uitlezing is geijkt op {s}.x en de automatische controle vond afwijkingen. Data mogelijk onbetrouwbaar tot een update van FMSuperScout.',
+    verAuto: 'FM {v} is nog niet door FMSuperScout nagemeten; de automatische controle van de uitlezing vond geen afwijkingen.',
     verWarnOldDump: 'Deze data komt van een oudere FMSuperScout-plugin. Alles werkt, maar haal verse data op (F9 in FM met je save geladen) voor het beste resultaat.',
   },
   en: {
@@ -326,6 +328,8 @@ const I18N = {
     metaHint: 'Weighted average (1-20) of the attributes that win matches according to FM-Arena\'s match-engine tests; Pace and Acceleration count heaviest by far. Goalkeepers: own weighting from the keeper test (Reflexes, Agility).\n\n15+ elite, 13-15 strong, 11-13 decent. At equal CA the higher Meta usually performs better.',
     metaPaHint: 'The same meta weighting, applied to the attributes he is expected to reach at his potential (PA). The projection follows his position group\'s growth profile; physical growth stops after 23.\n\nFully developed = same as Meta. Sort on this for tomorrow\'s meta stars.',
     verWarn: 'FM version {v} detected; memory reading is calibrated for {s}.x. Data may be unreliable until FMSuperScout is updated.',
+    verWarnFailed: 'FM version {v} detected; memory reading is calibrated for {s}.x and the automatic check found problems. Data may be unreliable until FMSuperScout is updated.',
+    verAuto: 'FM {v} has not been checked by FMSuperScout yet; the automatic check of the memory reading found no problems.',
     verWarnOldDump: 'This data was made by an older FMSuperScout plugin. Everything works, but fetch fresh data (F9 in FM with your save loaded) for the best results.',
   },
   fr: {
@@ -467,6 +471,8 @@ const I18N = {
     metaHint: 'Moyenne pondérée (1-20) des attributs qui gagnent des matchs selon les tests du moteur de FM-Arena ; Vitesse et Accélération pèsent de loin le plus lourd. Gardiens : pondération propre issue du test des gardiens (Réflexes, Agilité).\n\n15+ élite, 13-15 fort, 11-13 correct. À CA égale, le Méta le plus haut performe en général mieux.',
     metaPaHint: 'La même pondération méta, appliquée aux attributs qu\'il devrait atteindre à son potentiel (PA). La projection suit le profil de progression de son groupe de postes ; le physique cesse de progresser après 23 ans.\n\nJoueur abouti = identique au Méta. Triez dessus pour trouver les stars méta de demain.',
     verWarn: 'Version FM {v} détectée ; la lecture est calibrée pour {s}.x. Données possiblement peu fiables avant une mise à jour de FMSuperScout.',
+    verWarnFailed: 'Version FM {v} détectée ; la lecture est calibrée pour {s}.x et le contrôle automatique a trouvé des anomalies. Données possiblement peu fiables avant une mise à jour de FMSuperScout.',
+    verAuto: 'FM {v} n\'a pas encore été vérifiée par FMSuperScout ; le contrôle automatique de la lecture n\'a trouvé aucune anomalie.',
     verWarnOldDump: 'Ces données viennent d\'un plugin FMSuperScout plus ancien. Tout fonctionne, mais rechargez des données fraîches (F9 dans FM, sauvegarde chargée) pour un meilleur résultat.',
   },
   de: {
@@ -608,6 +614,8 @@ const I18N = {
     metaHint: 'Gewichteter Durchschnitt (1-20) der Attribute, die laut FM-Arenas Match-Engine-Tests Spiele gewinnen; Schnelligkeit und Antritt zählen mit Abstand am meisten. Torhüter: eigene Gewichtung aus dem Torwart-Test (Reflexe, Beweglichkeit).\n\n15+ Elite, 13-15 stark, 11-13 solide. Bei gleicher CA spielt der höhere Meta meist besser.',
     metaPaHint: 'Dieselbe Meta-Gewichtung, angewandt auf die Attribute, die er an seinem Potenzial (PA) voraussichtlich erreicht. Die Projektion folgt dem Wachstumsprofil seiner Positionsgruppe; Physis wächst nach 23 nicht mehr.\n\nAusentwickelt = gleich Meta. Sortiere danach für die Meta-Stars von morgen.',
     verWarn: 'FM-Version {v} erkannt; das Auslesen ist auf {s}.x geeicht. Daten bis zu einem FMSuperScout-Update möglicherweise unzuverlässig.',
+    verWarnFailed: 'FM-Version {v} erkannt; das Auslesen ist auf {s}.x geeicht und die automatische Prüfung fand Abweichungen. Daten bis zu einem FMSuperScout-Update möglicherweise unzuverlässig.',
+    verAuto: 'FM {v} wurde von FMSuperScout noch nicht nachgemessen; die automatische Prüfung des Auslesens fand keine Abweichungen.',
     verWarnOldDump: 'Diese Daten stammen von einem älteren FMSuperScout-Plugin. Alles funktioniert, aber hole frische Daten (F9 in FM mit geladenem Spielstand) für das beste Ergebnis.',
   },
 };
@@ -2076,19 +2084,27 @@ function renderDumpInfo() {
   }
 }
 // Waarschuwing als de dump uit een andere FM-versie komt dan waarop de offsets zijn gepind:
-// de geheugen-uitlezing kan dan stilletjes verkeerde waarden geven. Zelfde banner voor een
-// dump van een plugin ouder dan 0.1.34 (geen pluginVersion in het metablok): wel laden,
-// maar aanraden verse data op te halen.
+// de geheugen-uitlezing kan dan stilletjes verkeerde waarden geven. Bij een nog niet
+// nagemeten patch van een bekende editie toetst de scanner de data zelf (meta.versionCheck,
+// core/SelfCheck.cs): "auto" = geslaagd → rustige grijze regel; "failed" = amber met de
+// vermelding dat de controle afwijkingen vond. Dumps zonder versionCheck (ouder dan 1.7.6):
+// de oude amber tekst. Zelfde banner voor een dump van een plugin ouder dan 0.1.34 (geen
+// pluginVersion in het metablok): wel laden, maar aanraden verse data op te halen.
+function verBanner(m) {
+  const vars = { v: m.gameVersion, s: m.supportedVersion || '?' };
+  if (m.gameVersion && m.versionOk === false) {
+    if (m.versionCheck === 'auto') return { quiet: true, ico: 'check', text: tf('verAuto', vars) };
+    return { quiet: false, ico: 'warning', text: tf(m.versionCheck === 'failed' ? 'verWarnFailed' : 'verWarn', vars) };
+  }
+  if (m.generated && !m.pluginVersion) return { quiet: false, ico: 'warning', text: t('verWarnOldDump') };
+  return null;
+}
 function renderVerWarn() {
   const el = $('ver-warn');
-  const m = state.meta;
-  if (m.gameVersion && m.versionOk === false) {
-    el.innerHTML = bannerMsg('warning', tf('verWarn', { v: m.gameVersion, s: m.supportedVersion || '?' }));
-    el.classList.remove('hidden');
-  } else if (m.generated && !m.pluginVersion) {
-    el.innerHTML = bannerMsg('warning', t('verWarnOldDump'));
-    el.classList.remove('hidden');
-  } else el.classList.add('hidden');
+  const b = verBanner(state.meta);
+  el.classList.toggle('hidden', !b);
+  el.classList.toggle('quiet', !!(b && b.quiet));
+  el.innerHTML = b ? bannerMsg(b.ico, b.text) : '';
 }
 // Netwerk-/multiplayer-save: de dump somt dan alle menselijke managers op (meta.managers).
 // De gekozen manager wordt per save onthouden (sleutel = de set managernamen) en bepaalt
@@ -3741,7 +3757,7 @@ async function reportBug() {
     '### Environment (auto-filled)',
     `- FMSuperScout app: v${APP_VERSION}`,
     `- Reader: ${m.host || 'plugin'} ${m.pluginVersion || 'unknown (dump predates v0.1.34 or no dump loaded)'}${m.game ? ' · ' + m.game : ''}`,
-    `- FM game version: ${m.gameVersion || 'unknown'} (supported: ${m.supportedVersion || '?'}, ok: ${m.versionOk ?? '?'})`,
+    `- FM game version: ${m.gameVersion || 'unknown'} (supported: ${m.supportedVersion || '?'}, ok: ${m.versionOk ?? '?'}, check: ${m.versionCheck || '?'}${m.versionCheckFailed ? ' [' + m.versionCheckFailed.join(', ') + ']' : ''})`,
     `- Players/staff loaded: ${state.players.length} / ${state.staff.length}`,
     ...(lastStatus && lastStatus.dumpSize
       ? [`- Dump on disk: ${(lastStatus.dumpSize / 1048576).toFixed(0)} MB (${lastStatus.dumpFile || 'dump.json'})`] : []),

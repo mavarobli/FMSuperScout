@@ -227,6 +227,8 @@ body.hide-meta .meta-row { display: none; }
 /* versie-waarschuwing: dump komt uit een andere FM-versie dan waarop de offsets zijn gepind */
 #ver-warn { flex: 0 0 auto; padding: 7px 14px; font-size: 12.5px; font-weight: 600; text-align: center; background: #443a14; color: var(--warn); border-bottom: 1px solid var(--border); }
 #ver-warn.hidden { display: none; }
+/* Nog niet nagemeten patch waarop de zelfcheck van de scanner slaagde: informatief, geen alarm. */
+#ver-warn.quiet { background: var(--side); color: var(--muted); font-weight: 400; }
 
 /* ---------- layout ---------- */
 #main { display: flex; flex: 1 1 auto; min-height: 0; }

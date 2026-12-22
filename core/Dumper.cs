@@ -22,6 +22,12 @@ internal static class Dumper
     internal static DateTime? GameDate;  // exacte in-game datum uit geheugen (null = niet gevonden)
     internal static string GameVersion;  // versie van game_plugin.dll (bv. "26.3.2.0")
     internal static bool VersionOk = true; // major.minor == gepinde offsets-versie
+    // Uitkomst voor de app (meta.versionCheck): "verified" = nagemeten patch; "auto" = onbekende
+    // patch van een bekende editie waarop de layout-zelfcheck (SelfCheck.cs) slaagde; "failed" =
+    // idem, maar de zelfcheck zakte; "none" = geen versie-info of onbekende editie. Tijdens de
+    // scan "pending" (onbekende patch, check nog niet gedraaid).
+    internal static string VersionCheck = "none";
+    internal static List<SelfCheck.Result> SelfCheckResults;
     // Geheugenindeling van de geladen game (FM26/FM27…), gekozen op de game_plugin.dll-versie.
     private static Fields F = Fields.FM26;
     // Team-object van de human-manager, waaruit de in-game datum wordt gelezen (team-schema).
@@ -60,6 +66,9 @@ internal static class Dumper
         public readonly Dictionary<ulong, uint> PersonToUid = new();
         public readonly List<ulong> ClubObjs = new();
         public long Candidates, VtGp, Women;
+        // Zelfcheck B: objecten op de speler-/stafklasse met geldige UID, en hoeveel daarvan de
+        // CA/PA-filter haalden.
+        public long PlayerSeen, PlayerPass, StaffSeen, StaffPass;
     }
 
     // Statusbestand dat de web-app pollt (betrouwbare F9-feedback, ook zonder console).
@@ -184,6 +193,7 @@ internal static class Dumper
         GameYear = 0; ClubCount = 0; LinkedViaSquad = 0; VtGp = 0;
         DiagMyTeam = 0; DateVotes = new(); AllOffHist = new();
         DiagStaffRaw = 0; DiagStaffAlsoPlayer = 0;
+        SelfCheckResults = null;
         MultiClub = new HashSet<uint>(); MultiClubSample = new List<string>();
         // Fase-timing: waar gaat de tijd heen? Elke Phase() logt de duur sinds de vorige.
         PhaseLog = new List<string>();
@@ -263,6 +273,7 @@ internal static class Dumper
         var personToUid = new Dictionary<ulong, uint>(1 << 17); // person/objectstart-adres → uid
         var clubObjs = new List<ulong>();                        // gedetecteerde club-objecten
         long candidates = 0, vtGp = 0, women = 0;
+        long playerSeen = 0, playerPass = 0, staffSeen = 0, staffPass = 0;
 
         // Voortgang + parallellisatie. De geheugenregio's zijn onafhankelijk, dus verdeel ze
         // over de cores (ReadProcessMemory is thread-safe en de IL2CPP-GC verplaatst niets).
@@ -359,7 +370,9 @@ internal static class Dumper
                             {
                                 ushort ca = mem.U16(basePtr + F.PLAO_CA);
                                 ushort pa = mem.U16(basePtr + F.PLAO_PA);
+                                L.PlayerSeen++;
                                 if (ca < 1 || ca > 200 || pa < 1 || pa > 200) continue;
+                                L.PlayerPass++;
                                 // Databasekeuze: sla het niet-gekozen geslacht over
                                 // (db+0x19 bit 0x10 = vrouw). ScanDb 2 = beide → niets overslaan.
                                 bool female = (mem.U8(db + (ulong)F.PERO_GENDER) & F.GENDER_FEMALE_BIT) != 0;
@@ -381,7 +394,9 @@ internal static class Dumper
                                 ushort ca = mem.U16(basePtr + F.NPLO_CA);
                                 ushort pa = mem.U16(basePtr + F.NPLO_PA);
                                 bool human = cls.Kind == ObjKind.HumanManager;
-                                if (ca < 1 || ca > 200 || pa < 1 || pa > 200)
+                                bool caPaOk = ca is >= 1 and <= 200 && pa is >= 1 and <= 200;
+                                if (!human) { L.StaffSeen++; if (caPaOk) L.StaffPass++; }
+                                if (!caPaOk)
                                 {
                                     // Een op naam herkende manager (Mac) telt ook zonder leesbaar
                                     // stafblok mee voor "mijn club"; als staflid alleen met CA/PA.
@@ -445,6 +460,7 @@ internal static class Dumper
             clubObjs.AddRange(L.ClubObjs);
             managers.AddRange(L.Managers);
             candidates += L.Candidates; vtGp += L.VtGp; women += L.Women;
+            playerSeen += L.PlayerSeen; playerPass += L.PlayerPass; staffSeen += L.StaffSeen; staffPass += L.StaffPass;
         }
         Phase("hoofdscan (parallel, geheugen doorlopen)");
         // Onleesbaar-fractie altijd meten en loggen — de belangrijkste indicator bij
@@ -691,6 +707,25 @@ internal static class Dumper
             }
         }
         WriteStatus("scanning", players.Count, staff.Count, null, 0.90);
+
+        // Layout-zelfcheck: altijd meten (diagnostics), maar alleen bij een nog niet nagemeten
+        // patch van een bekende editie bepaalt hij wat de app toont (auto of failed).
+        try
+        {
+            SelfCheckResults = SelfCheck.Run(players.Values, staff.Values, playerSeen, playerPass, staffSeen, staffPass, ManagerName, GameYear);
+            var failed = SelfCheckResults.Where(x => !x.Ok).Select(x => x.Id).ToList();
+            if (VersionCheck == "pending")
+                VersionCheck = failed.Count == 0 ? "auto" : "failed";
+            Host.Info($"Layout-zelfcheck: {(failed.Count == 0 ? "alles ok" : "afwijkend: " + string.Join(", ", failed))}" +
+                      $" → versionCheck {VersionCheck}");
+        }
+        catch (Exception e)
+        {
+            // Een fout in de check zelf mag de dump niet kosten; een onbekende patch blijft dan amber.
+            if (VersionCheck == "pending") VersionCheck = "failed";
+            Host.Warn("Layout-zelfcheck mislukt: " + e.Message);
+        }
+        Phase("layout-zelfcheck");
 
         WriteJson(players.Values, staff.Values);
         Phase("JSON schrijven");
@@ -1153,7 +1188,7 @@ internal static class Dumper
         // Terugval zonder bruikbare versie-info: de plugin draait alleen in FM26; de externe
         // scanner gokt op de nieuwste layout.
         var fallback = Host.Kind == "plugin" ? Fields.FM26 : Fields.All[0];
-        GameVersion = null; VersionOk = true; F = fallback;
+        GameVersion = null; VersionOk = true; F = fallback; VersionCheck = "none";
         try
         {
             var (version, major, minor) = mem.GameVersionInfo();
@@ -1162,6 +1197,9 @@ internal static class Dumper
             var layout = Fields.ForVersion(major);
             F = layout ?? fallback;
             VersionOk = layout != null && F.IsVerified(minor);
+            // Bekende editie, onbekende patch: "pending" tot de zelfcheck na de scan beslist
+            // tussen auto en failed. Onbekende editie: geen check.
+            VersionCheck = VersionOk ? "verified" : layout != null ? "pending" : "none";
             Host.Info($"game_plugin.dll versie {GameVersion} → layout {F.Game} (gepind op {F.SupportedVersion}.x → {(VersionOk ? "ok" : "AFWIJKEND")})");
         }
         catch (Exception e) { Host.Warn("Versiedetectie mislukt: " + e.Message); }
@@ -1239,6 +1277,14 @@ internal static class Dumper
         j.Prop("gameVersion", GameVersion);
         j.Prop("supportedVersion", F.SupportedVersion);
         j.Prop("versionOk", VersionOk);
+        j.Prop("versionCheck", VersionCheck == "pending" ? "failed" : VersionCheck);
+        var scFailed = SelfCheckResults?.Where(x => !x.Ok).Select(x => x.Id).ToList();
+        if (scFailed is { Count: > 0 })
+        {
+            j.Key("versionCheckFailed"); j.BeginArr();
+            foreach (var id in scFailed) j.Val(id);
+            j.EndArr();
+        }
         j.Prop("manager", ManagerName);
         j.Prop("myClub", MyClub);
         j.Prop("myClubRep", MyClubRep);
@@ -1423,6 +1469,13 @@ internal static class Dumper
                 w.WriteLine("als twee pieken 0x28 uit elkaar (neem de laagste van het paar); de staf-piek is");
                 w.WriteLine("groter dan de spelerpiek; manager is een mini-piek (~2). Volledige werkwijze:");
                 w.WriteLine("docs/repin-guide.md in de repo. Na het pinnen: VerifiedMinors in Fields.cs bijwerken.");
+                w.WriteLine();
+            }
+            if (SelfCheckResults != null)
+            {
+                w.WriteLine($"=== ZELFCHECK layout (versionCheck: {VersionCheck}) ===");
+                foreach (var c in SelfCheckResults)
+                    w.WriteLine($"  [{(c.Ok ? "ok" : "FOUT")}] {c.Id,-17} {c.What}: {c.Value}  (eis {c.Need})");
                 w.WriteLine();
             }
             // Health-check: de grote pieken horen speler=0x288 en staf=0x100 te zijn. Wijkt dit

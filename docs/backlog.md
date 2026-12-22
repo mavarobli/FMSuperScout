@@ -26,6 +26,9 @@ the old, longer backlog is in the git history.
 - **FM 27.1** (20 November 2026) and **FM 27.2** (27.2.1, checked 22 December 2026): layout
   unchanged, checked on Windows. Still to check on the Mac ("= gemeten ✓" in diagnostics,
   `docs/macos.md`).
+- Layout self-check (`core/SelfCheck.cs`): thresholds measured on Windows (27.2.1) and a
+  FM 26.3 save. Check the `ZELFCHECK` section of a Mac scan once, especially criterion B
+  (on the Mac the classes are recognised by name, not by offset).
 
 ## Known limitations
 

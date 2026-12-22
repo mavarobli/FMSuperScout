@@ -14,8 +14,10 @@ internal sealed class Fields
 {
     // Game waarvoor deze layout geldt, en de game_plugin.dll-versies (major.minor) waarop de
     // offsets geverifieerd zijn. Een patch die de layout niet raakt (FM 27.1) komt er alleen
-    // bij in VerifiedMinors. Onbekende minor: de web-app waarschuwt dat de data mogelijk
-    // onbetrouwbaar is tot de offsets opnieuw geverifieerd zijn.
+    // bij in VerifiedMinors. Onbekende minor: de layout-zelfcheck (SelfCheck.cs) toetst de
+    // uitgelezen data; slaagt hij, dan toont de web-app een rustige grijze regel, anders de
+    // amber waarschuwing dat de data mogelijk onbetrouwbaar is tot de offsets opnieuw
+    // geverifieerd zijn. Een minor die de zelfcheck haalt, blijft nameten en hier toevoegen.
     public string Game { get; private set; } = "FM26";
     public int SupportedMajor { get; private set; } = 26;
     public int[] VerifiedMinors { get; private set; } = { 3 };
