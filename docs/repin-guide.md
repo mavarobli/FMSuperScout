@@ -3,7 +3,8 @@
 De scanner leest FM's geheugen op vaste plekken (offsets, zie `core/Fields.cs`: één
 layout per FM-versie). Een grote FM-patch (27.0 → 27.1) of een nieuwe editie (FM28) kan
 die plekken verschuiven. Symptomen: de app toont de
-amberkleurige versiewaarschuwing, en de dump bevat rommel of (bijna) niets. Dit is het
+amberkleurige versiewaarschuwing (bij een patch van een bekende editie: met "de automatische
+controle vond afwijkingen"), en de dump bevat rommel of (bijna) niets. Dit is het
 stappenplan om de pinnen te herstellen; met de hints in diagnostics.txt is het meestal
 een kwestie van uren, geen dagen.
 
@@ -13,7 +14,11 @@ Start FM op de nieuwe patch, laad een save, en draai `scanner/dist/FMSuperScout.
 (of druk F9 met de app open). Geen game-herstart of mod-laag nodig. Open
 `%LOCALAPPDATA%\FMSuperScout\diagnostics.txt`. Omdat de versie afwijkt staat daar nu
 een sectie **REPIN-HINTS** met de oude pinnen en de vuistregels, gevolgd door het
-class-offset-histogram.
+class-offset-histogram. De sectie **ZELFCHECK** zegt per criterium (core/SelfCheck.cs) wat er
+afwijkt: B = class-offsets, C/F = spelerblok (CA/PA, attributen, posities), D/E/G =
+persoonsblok, H = contract en reputatie, I = club-keten, J = manager-class, K = stafblok.
+Slaagt de zelfcheck al ("auto", grijze regel in de app), dan is de layout vrijwel zeker
+ongewijzigd: doe stap 4 en voeg de minor toe aan `VerifiedMinors`.
 
 ## Stap 2: class-offsets pinnen (core/Fields.cs)
 

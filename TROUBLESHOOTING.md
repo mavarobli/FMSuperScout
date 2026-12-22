@@ -54,6 +54,14 @@ FMSuperScout knows the memory layout of **FM27 (27.0, 27.1 and 27.2)** and **FM2
 an amber warning when your game version differs; after a big FM patch the tool may read
 garbage or nothing until it is updated. Check for a newer FMSuperScout release.
 
+After a patch of FM27 that FMSuperScout has not checked yet, the scanner tests the data it read
+(ages, CA/PA, attributes per position, wages, clubs, your manager). If that check passes you see
+a quiet grey line instead of the amber warning: the data looks right, but the patch has not
+been checked by hand yet. If you get the amber warning instead, scan again with FM idle (not
+while it is continuing or saving): names read during processing can fail the check. Still
+amber? Then `diagnostics.txt` (section `ZELFCHECK`) shows which criterion failed; please
+include it when you report a problem.
+
 ## 7. Platform notes
 
 - **Steam**: fully tested.

@@ -30,9 +30,9 @@ Nothing goes into your game folder, no internet, no account, no ads, nothing lea
 > Single-player use only. The scanner **only reads** memory, it never writes to the game.
 
 <p align="center">
-  <img src="docs/img/players.png" alt="Player list with the Wonderkids quick filter on: 328 of 39,536 players, with CA, PA, growth, meta score, value and wage" width="90%">
+  <img src="docs/img/players.png" alt="Player list with the Wonderkids quick filter on: 553 of 72,891 players, with CA, PA, growth, meta score, value and wage" width="90%">
 </p>
-<p align="center"><sub>One click on Wonderkids: 328 of 39,536 players, real CA/PA, growth since your last scans, value and wage.</sub></p>
+<p align="center"><sub>One click on Wonderkids: 553 of 72,891 players, real CA/PA, growth since your last scans, value and wage.</sub></p>
 
 ## What it does that other tools do not
 

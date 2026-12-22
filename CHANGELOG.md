@@ -5,11 +5,38 @@ new release is built, so the Unreleased section below is what the next release s
 
 ## [Unreleased]
 
+## [1.7.6] - 2026-12-22
+
+New look and a layout self-check. Windows only: 1.7.4 stays the latest version for Mac.
+
+### Added
+- **Layout self-check after an FM patch.** Until now every FM patch (27.1, 27.2, ...) showed
+  the amber "calibrated for 27.x" warning until a new FMSuperScout release came out, even when
+  the memory layout had not changed. For a patch of a known edition that has not been checked
+  yet, the scanner now tests the data it read: enough players and staff, the player and staff
+  classes pass the CA/PA filter, PA ≥ CA, plausible ages, names, nationalities and heights,
+  attributes in range, goalkeepers with high Handling and defenders with high Tackling,
+  wages, reputation and values that rise with CA, contract end dates within ten years,
+  players linked to clubs, your manager found and staff spread over different jobs. Tested
+  on a live 27.2 save by deliberately moving one offset at a time (14 cases, from CA/PA to
+  the staff job): every case was caught. If everything passes, the app shows a quiet grey
+  line ("not checked by FMSuperScout yet; the automatic check found no problems") instead of
+  the amber warning. If a check fails, the amber warning stays and says the check found problems. Not covered: two
+  attributes with a similar spread swapping places, transfer and loan flags, and the absolute
+  scale of money, so a new patch is still checked by hand and then listed as supported. A
+  scan while FM is busy (continuing, saving) can briefly read names as empty; the check then
+  fails on the safe side, and a scan with FM idle shows the grey line again.
+  `diagnostics.txt` lists every criterion with its value; the dump carries `versionCheck`
+  (`verified`, `auto`, `failed`, `none`) and the failed criteria. A new FM edition (FM28)
+  always gets the amber warning.
+
 ### Changed
 - **New colour theme**, taken from FM27's tactics screen: green top bar and filter panel,
   neutral dark slate for the table and player profile, instead of indigo and violet. Logo, app
   icon, player card image and installer follow. Bright green still only means "good";
-  potential (PA) and active filters are gold, and the positions on the filter pitch are soft mint grey.
+  potential (PA) and active filters are gold, and the positions on the filter pitch are
+  soft mint grey. The app icon and browser-tab icon are redrawn: a white ring with a gold dot.
+  The layout is unchanged.
 
 ## [1.7.5] - 2026-12-22
 

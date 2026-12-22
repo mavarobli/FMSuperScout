@@ -194,3 +194,21 @@ test('dealInvolvesMe: van, naar of eigendom van mijn club', () => {
   assert.ok(!M.dealInvolvesMe({ club: 'Mallorca', transferTo: 'Barcelona' }, my));
   assert.ok(!M.dealInvolvesMe({ club: 'Mallorca', transferTo: 'Barcelona' }, ''));
 });
+
+// Versiebanner (meta.versionCheck uit core/SelfCheck.cs): auto = rustige regel, failed of
+// een oude dump zonder versionCheck = amber, geverifieerd = niets.
+test('verBanner: verified, auto, failed en oude dump', () => {
+  const base = { generated: '2026-12-22T15:00:00', pluginVersion: '1.7.6', gameVersion: '27.3.0', supportedVersion: '27.2' };
+  assert.equal(M.verBanner({ ...base, gameVersion: '27.2.1', versionOk: true, versionCheck: 'verified' }), null);
+  const auto = M.verBanner({ ...base, versionOk: false, versionCheck: 'auto' });
+  assert.equal(auto.quiet, true);
+  assert.match(auto.text, /27\.3\.0/);
+  const failed = M.verBanner({ ...base, versionOk: false, versionCheck: 'failed', versionCheckFailed: ['C_pa_ge_ca'] });
+  assert.equal(failed.quiet, false);
+  assert.equal(failed.ico, 'warning');
+  assert.notEqual(failed.text, M.verBanner({ ...base, versionOk: false }).text);   // eigen tekst bij failed
+  const old = M.verBanner({ ...base, versionOk: false });                           // dump zonder versionCheck
+  assert.equal(old.quiet, false);
+  assert.match(old.text, /27\.2\.x/);
+  assert.equal(M.verBanner({ ...base, versionOk: false, versionCheck: 'none' }).quiet, false);  // onbekende editie
+});
