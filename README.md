@@ -73,8 +73,10 @@ Wonderkids get a gold card. Built for showing off that one insane regen.
 ## Everything else
 
 - **Filters that stack**: age, CA/PA, meta, value, asking price, wage, nationality, EU/EEA,
-  contract, transfer status, division, height, foot, positions on a clickable pitch, and quick
-  filters (wonderkids, contract ending, for sale, my club).
+  **home-grown** (trained at current club / in current nation, or trained at my club / in a
+  chosen nation such as England, optionally by FM's 15–21 three-year rule), contract, transfer
+  status, division, height, foot, positions on a clickable pitch, and quick filters
+  (wonderkids, contract ending, for sale, my club).
 - **Attribute filter**: min/max on any attribute, hidden ones and personality included, for
   players and staff. Saved presets keep the whole setup under one name.
 - **Staff search** like FM's: current role and preferred job side by side (free agents

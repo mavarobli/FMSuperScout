@@ -79,6 +79,10 @@ const I18N = {
     physical: 'Fysiek', heightCm: 'Lengte (cm)', wonderkidOnly: 'Alleen wonderkids',
     wonderkidHint: 'Hoogstens 21 jaar, PA 150 of hoger en nog minstens 25 punten groei over (PA min CA). Dezelfde grens als het gouden randje op de spelerskaart.',
     origin: 'Herkomst', originComp: 'Herkomst & competitie', nat: 'Nationaliteit', euonly: 'Alleen EU/EEA', availability: 'Beschikbaarheid',
+    homegrown: 'Opleiding (home-grown)', hgClub: 'Getraind bij huidige club (HGC)', hgNation: 'Getraind in huidig land (HGN)',
+    hgMyClub: 'Getraind bij mijn club', hgNationLabel: 'Getraind in land', hgNationPh: 'Engeland', hgType: 'Regel',
+    hgTypeAny: 'Alle regels', hgType1: '3 jaar 15–21', hgType2: '3 jaar voor 21', hgType3: '3 jaar 0–23',
+    hgType4: '3 jaar voor 17', hgType5: '3 jaar 15–21 (zonder huur)', hgType6: '4 jaar 0–19',
     interestmin: 'Interesse ≥', all: 'Alle', attainable: 'Beschikbaar', listed: 'Op transferlijst',
     tstatus: 'Transferstatus', tsSale: 'Te koop', tsLoan: 'Te huur', tsAny: 'Te koop of te huur',
     attainHint: 'Kan hij weg bij zijn club? Op de transferlijst, aangeboden, clubloos of contract loopt binnen 12 maanden af (en niet "niet te koop"). Zegt niets over of hij naar JOU wil; dat is Interesse.',
@@ -220,6 +224,10 @@ const I18N = {
     physical: 'Physical', heightCm: 'Height (cm)', wonderkidOnly: 'Wonderkids only',
     wonderkidHint: 'Age 21 or under, PA of 150 or more, and at least 25 points of growth left (PA minus CA). Same bar as the gold trim on the player card.',
     origin: 'Origin', originComp: 'Origin & competition', nat: 'Nationality', euonly: 'EU/EEA only', availability: 'Availability',
+    homegrown: 'Home-grown', hgClub: 'Trained at current club (HGC)', hgNation: 'Trained in current nation (HGN)',
+    hgMyClub: 'Trained at my club', hgNationLabel: 'Trained in nation', hgNationPh: 'England', hgType: 'Rule',
+    hgTypeAny: 'Any rule', hgType1: '3 years 15–21', hgType2: '3 years before 21', hgType3: '3 years 0–23',
+    hgType4: '3 years before 17', hgType5: '3 years 15–21 (no loans)', hgType6: '4 years 0–19',
     interestmin: 'Interest ≥', all: 'All', attainable: 'Available', listed: 'Transfer listed',
     tstatus: 'Transfer status', tsSale: 'For sale', tsLoan: 'For loan', tsAny: 'For sale or loan',
     attainHint: 'Can he leave his club? Transfer listed, offered out, a free agent, or contract ends within 12 months (and not "not for sale"). Says nothing about whether he wants to join YOU; that is Interest.',
@@ -361,6 +369,10 @@ const I18N = {
     physical: 'Physique', heightCm: 'Taille (cm)', wonderkidOnly: 'Wonderkids uniquement',
     wonderkidHint: '21 ans max, PA de 150 ou plus et au moins 25 points de marge (PA moins CA). Même seuil que le liseré doré de la carte.',
     origin: 'Origine', originComp: 'Origine et championnat', nat: 'Nationalité', euonly: 'UE/EEE uniquement', availability: 'Disponibilité',
+    homegrown: 'Formation (home-grown)', hgClub: 'Formé au club actuel (HGC)', hgNation: 'Formé dans la nation actuelle (HGN)',
+    hgMyClub: 'Formé dans mon club', hgNationLabel: 'Formé dans le pays', hgNationPh: 'Angleterre', hgType: 'Règle',
+    hgTypeAny: 'Toutes les règles', hgType1: '3 ans 15–21', hgType2: '3 ans avant 21 ans', hgType3: '3 ans 0–23',
+    hgType4: '3 ans avant 17 ans', hgType5: '3 ans 15–21 (sans prêts)', hgType6: '4 ans 0–19',
     interestmin: 'Intérêt ≥', all: 'Tous', attainable: 'Disponible', listed: 'Transférable',
     tstatus: 'Statut de transfert', tsSale: 'À vendre', tsLoan: 'À prêter', tsAny: 'À vendre ou à prêter',
     attainHint: 'Peut-il quitter son club ? Listé, proposé, libre ou en fin de contrat sous 12 mois (et pas "pas à vendre"). Ne dit rien sur son envie de VOUS rejoindre : ça, c\'est l\'Intérêt.',
@@ -502,6 +514,10 @@ const I18N = {
     physical: 'Physis', heightCm: 'Größe (cm)', wonderkidOnly: 'Nur Wonderkids',
     wonderkidHint: 'Höchstens 21 Jahre, PA 150 oder mehr und mindestens 25 Punkte Luft (PA minus CA). Gleiche Schwelle wie der Goldrand auf der Spielerkarte.',
     origin: 'Herkunft', originComp: 'Herkunft & Liga', nat: 'Nationalität', euonly: 'Nur EU/EWR', availability: 'Verfügbarkeit',
+    homegrown: 'Ausbildung (Home-grown)', hgClub: 'Beim aktuellen Verein ausgebildet (HGC)', hgNation: 'Im aktuellen Land ausgebildet (HGN)',
+    hgMyClub: 'Bei meinem Verein ausgebildet', hgNationLabel: 'Im Land ausgebildet', hgNationPh: 'England', hgType: 'Regel',
+    hgTypeAny: 'Alle Regeln', hgType1: '3 Jahre 15–21', hgType2: '3 Jahre vor 21', hgType3: '3 Jahre 0–23',
+    hgType4: '3 Jahre vor 17', hgType5: '3 Jahre 15–21 (ohne Leihen)', hgType6: '4 Jahre 0–19',
     interestmin: 'Interesse ≥', all: 'Alle', attainable: 'Verfügbar', listed: 'Auf Transferliste',
     tstatus: 'Transferstatus', tsSale: 'Zu verkaufen', tsLoan: 'Zu verleihen', tsAny: 'Verkauf oder Leihe',
     attainHint: 'Kann er weg? Auf der Transferliste, angeboten, vereinslos oder Vertrag läuft binnen 12 Monaten aus (und nicht "unverkäuflich"). Sagt nichts darüber, ob er zu DIR will: das ist Interesse.',
@@ -974,6 +990,54 @@ const NAT_LANG_IDX = { nl: 0, en: 1, fr: 2, de: 3 };
 const natRec = p => (typeof NATIONS !== 'undefined' && p && p.natId && NATIONS[p.natId]) || null;
 const natLabel = n => state.lang !== 'nl' ? (NATION_EN[n] || n) : n;
 const natsLabel = p => { const r = natRec(p); return r ? r[NAT_LANG_IDX[state.lang] ?? 1] : (p.nat || []).map(natLabel).join(', '); };
+
+// ---------- opleiding / home-grown ----------
+// De plugin dumpt FM's opleidingsrelaties (person+0x78): trainedClubs = [{name,type}] en
+// trainedNations = [{name,id,type}], plus het land van de huidige club (clubNat/clubNatId).
+// type is FM's homeGrownType 1..6; 0/ontbrekend = onbekend/alle regels. Oude dumps hebben
+// deze velden niet: de filters leveren dan niets op en de sectie blijft verborgen.
+const _hgEntries = list => (Array.isArray(list) ? list : [])
+  .map(x => typeof x === 'string' ? { name: x, type: 0 } : x)
+  .filter(x => x && x.name);
+const _hgTypeOk = (e, type) => !type || e.type === type;
+function trainedAtClub(p, club, type = 0) {
+  const cl = String(club || '').trim().toLowerCase();
+  if (!cl) return false;
+  return _hgEntries(p && p.trainedClubs)
+    .some(e => _hgTypeOk(e, type) && String(e.name).trim().toLowerCase() === cl);
+}
+function isHomeGrownAtClub(p, type = 0) { return trainedAtClub(p, p && p.club, type); }
+function isHomeGrownInNation(p, type = 0) {
+  if (!p) return false;
+  const entries = _hgEntries(p.trainedNations);
+  if (!entries.length) return false;
+  const nat = String(p.clubNat || '').trim().toLowerCase(), id = p.clubNatId || 0;
+  if (!nat && !id) return false;
+  return entries.some(e => {
+    if (!_hgTypeOk(e, type)) return false;
+    if (id && e.id && e.id === id) return true;
+    return !!nat && !!e.name && String(e.name).trim().toLowerCase() === nat;
+  });
+}
+function trainedInNation(p, query, type = 0) {
+  const q = String(query || '').trim().toLowerCase();
+  if (!q || !p) return false;
+  return _hgEntries(p.trainedNations).some(e => {
+    if (!_hgTypeOk(e, type)) return false;
+    const names = [e.name];
+    const rec = typeof NATIONS !== 'undefined' && e.id && NATIONS[e.id];
+    if (rec) names.push(...rec.slice(0, 4));   // alle app-/speltaalnamen, zodat zoeken altijd werkt
+    return names.some(n => n && String(n).toLowerCase().includes(q));
+  });
+}
+const hasHomeGrownData = (rows = state.players || []) => (rows || []).some(p =>
+  (p.trainedClubs && p.trainedClubs.length) || (p.trainedNations && p.trainedNations.length));
+function renderHomeGrownSection() {
+  const sec = $('fg-homegrown');
+  if (sec) sec.style.display = state.mode !== 'staff' && hasHomeGrownData() ? '' : 'none';
+  const row = $('f-hgmyclub-row');
+  if (row) row.style.display = state.meta && state.meta.myClub ? '' : 'none';
+}
 
 // Kolommen die onder de "verborgen stats"-toggle vallen: CA/PA zelf, plus meta-score en
 // vraagprijs (beide afgeleid van/verweven met verborgen data, Marks keuze).
@@ -1942,6 +2006,7 @@ async function loadDump(force = false) {
     renderClubBadge();
     renderVerWarn();
     renderMyTeamChips();
+    renderHomeGrownSection();
     loadError = null; renderEmptyState();
     $('empty-state').classList.add('hidden');
     buildStaffRoles();
@@ -2321,6 +2386,11 @@ function applyFilters() {
   // Wonderkids: staf heeft geen PA-groei, en zonder zichtbare PA is het filter verstopt.
   const onlyWk = state.mode !== 'staff' && !state.hideCapa && $('f-wonderkid').checked;
   const onlyEu = $('f-eu').checked, onlyMyClub = $('f-myclub').checked;
+  const onlyHgc = state.mode !== 'staff' && $('f-hgc').checked;
+  const onlyHgn = state.mode !== 'staff' && $('f-hgn').checked;
+  const onlyHgMyClub = state.mode !== 'staff' && $('f-hgmyclub').checked;
+  const hgType = +$('f-hg-type').value || 0;
+  const trainNat = state.mode !== 'staff' ? $('f-trained-nat').value.trim() : '';
   const hideDeals = state.mode === 'players' && $('f-deals').checked;   // standaard uit: akkoorden staan gewoon in de lijst
   const minInterest = +$('f-interest').value || 0;
   const tstatus = $('f-tstatus').value, contractF = $('f-contract').value;
@@ -2362,6 +2432,10 @@ function applyFilters() {
     if (hMin > 0 || hMax < 999) { const h = p.height || 0; if (h < hMin || h > hMax) return false; }
     if (footF && p.foot !== footF) return false;
     if (onlyEu && !isEu(p)) return false;
+    if (onlyHgc && !isHomeGrownAtClub(p, hgType)) return false;
+    if (onlyHgn && !isHomeGrownInNation(p, hgType)) return false;
+    if (onlyHgMyClub && !(myClub && trainedAtClub(p, myClub, hgType))) return false;
+    if (trainNat && !trainedInNation(p, trainNat, hgType)) return false;
     if (hideDeals && p.transferTo && !dealInvolvesMe(p, myClub)) return false;
     // "Mijn club": toon eigen spelers + verhuurde (moederclub = mijn club, spelen elders)
     // + gehuurde (spelen bij mij, moederclub elders). Zie loanStatus() voor de kleuring.
@@ -2421,6 +2495,7 @@ function updateSecDots() {
     physical: n(pair('f-height-min', 'f-height-max'), $('f-foot').value),
     financial: n(val('f-price'), val('f-fee'), val('f-wage')),
     origin: n(val('f-nat'), $('f-eu').checked, val('f-div')),
+    homegrown: n($('f-hgc').checked, $('f-hgn').checked, $('f-hgmyclub').checked, val('f-trained-nat'), val('f-hg-type')),
     availability: n(+$('f-interest').value > 0, $('f-tstatus').value, $('f-contract').value, $('f-myclub').checked, $('f-shortlist').checked, $('f-deals').checked),
   };
   document.querySelectorAll('.fsection[data-sec]').forEach(sec => {
@@ -2497,6 +2572,11 @@ function buildChips() {
   if (v('f-wage')) add(`${t('maxwage')} ${v('f-wage')}`, clearInput('f-wage'));
   if (v('f-nat')) add(`${t('nat')}: ${v('f-nat')}`, clearInput('f-nat'));
   if ($('f-eu').checked) add(t('euonly'), uncheck('f-eu'));
+  if ($('f-hgc').checked) add(t('hgClub'), uncheck('f-hgc'));
+  if ($('f-hgn').checked) add(t('hgNation'), uncheck('f-hgn'));
+  if ($('f-hgmyclub').checked) add(t('hgMyClub'), uncheck('f-hgmyclub'));
+  if (v('f-trained-nat')) add(`${t('hgNationLabel')}: ${v('f-trained-nat')}`, clearInput('f-trained-nat'));
+  if ($('f-hg-type').value) add(`${t('hgType')}: ${$('f-hg-type').selectedOptions[0].textContent}`, () => { $('f-hg-type').value = ''; });
   if (+$('f-interest').value > 0) add(`${t('interestmin')} ${$('f-interest').selectedOptions[0].textContent}`, () => { $('f-interest').value = '0'; });
   if ($('f-tstatus').value) add(`${t('tstatus')}: ${$('f-tstatus').selectedOptions[0].textContent}`, () => { $('f-tstatus').value = ''; });
   if ($('f-contract').value) add(`${t('contractF')}: ${$('f-contract').selectedOptions[0].textContent}`, () => { $('f-contract').value = ''; });
@@ -2532,11 +2612,11 @@ function renderChips(chips) {
 // ---------- opgeslagen filterpresets ----------
 // Een preset is een momentopname van alle filtervelden (tekst, vinkjes, selects, posities
 // op het veld en de gekozen tactische rol). Bewaard in localStorage; zelfde naam = overschrijven.
-const PRESET_TEXT_IDS = ['f-name', 'f-age-min', 'f-age-max', 'f-ca-min', 'f-ca-max', 'f-pa-min', 'f-pa-max', 'f-meta-min', 'f-meta-max', 'f-metapa-min', 'f-metapa-max', 'f-growth-min', 'f-growth-max', 'f-height-min', 'f-height-max', 'f-price', 'f-fee', 'f-wage', 'f-nat', 'f-div'];
-const PRESET_CHECK_IDS = ['f-eu', 'f-myclub', 'f-shortlist', 'f-wonderkid', 'f-new', 'f-deals'];
+const PRESET_TEXT_IDS = ['f-name', 'f-age-min', 'f-age-max', 'f-ca-min', 'f-ca-max', 'f-pa-min', 'f-pa-max', 'f-meta-min', 'f-meta-max', 'f-metapa-min', 'f-metapa-max', 'f-growth-min', 'f-growth-max', 'f-height-min', 'f-height-max', 'f-price', 'f-fee', 'f-wage', 'f-nat', 'f-div', 'f-trained-nat'];
+const PRESET_CHECK_IDS = ['f-eu', 'f-myclub', 'f-shortlist', 'f-wonderkid', 'f-new', 'f-deals', 'f-hgc', 'f-hgn', 'f-hgmyclub'];
 // De peilperiode hoort bewust bij de preset: "doorbraken dit seizoen" betekent niets als
 // het venster erbij wegvalt. Zie applyPreset voor het opnieuw ophalen van de groeidata.
-const PRESET_SELECT_IDS = ['f-interest', 'f-staffrole', 'f-role', 'f-contract', 'f-tstatus', 'f-foot', 'f-hist-period', 'f-gender'];
+const PRESET_SELECT_IDS = ['f-interest', 'f-staffrole', 'f-role', 'f-contract', 'f-tstatus', 'f-foot', 'f-hist-period', 'f-gender', 'f-hg-type'];
 function loadPresets() { try { return JSON.parse(localStorage.getItem('fmss_presets') || '[]'); } catch { return []; } }
 function storePresets(list) { localStorage.setItem('fmss_presets', JSON.stringify(list)); }
 function snapshotFilters() {
@@ -4213,10 +4293,11 @@ $('detail-backdrop').onclick = closeDetail;
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDetail(); });
 
 // ---------- UI-bediening ----------
-['f-name', 'f-age-min', 'f-age-max', 'f-ca-min', 'f-ca-max', 'f-pa-min', 'f-pa-max', 'f-meta-min', 'f-meta-max', 'f-metapa-min', 'f-metapa-max', 'f-growth-min', 'f-growth-max', 'f-height-min', 'f-height-max', 'f-price', 'f-fee', 'f-wage', 'f-nat'].forEach(id => {
+['f-name', 'f-age-min', 'f-age-max', 'f-ca-min', 'f-ca-max', 'f-pa-min', 'f-pa-max', 'f-meta-min', 'f-meta-max', 'f-metapa-min', 'f-metapa-max', 'f-growth-min', 'f-growth-max', 'f-height-min', 'f-height-max', 'f-price', 'f-fee', 'f-wage', 'f-nat', 'f-trained-nat'].forEach(id => {
   let tm; $(id).addEventListener('input', () => { clearTimeout(tm); tm = setTimeout(applyFilters, 150); });
 });
-['f-eu', 'f-myclub', 'f-tstatus', 'f-contract', 'f-shortlist', 'f-wonderkid', 'f-foot', 'f-new', 'f-deals'].forEach(id => $(id).addEventListener('change', applyFilters));
+['f-eu', 'f-myclub', 'f-tstatus', 'f-contract', 'f-shortlist', 'f-wonderkid', 'f-foot', 'f-new', 'f-deals',
+  'f-hgc', 'f-hgn', 'f-hgmyclub', 'f-hg-type'].forEach(id => $(id).addEventListener('change', applyFilters));
 $('f-hist-period').addEventListener('change', async () => {
   await setHistPeriod($('f-hist-period').value);
   renderTable();     // groeikolom leest andere peildata
@@ -4266,7 +4347,7 @@ $('btn-clear').onclick = () => {
   document.querySelectorAll('#filters input[type=text], #filters input[type=number]').forEach(i => i.value = '');
   document.querySelectorAll('#filters input[type=checkbox]').forEach(i => i.checked = false);
   $('f-staffrole').value = ''; $('f-gender').value = ''; $('f-interest').value = '0'; $('f-contract').value = ''; $('f-tstatus').value = '';
-  $('f-foot').value = '';
+  $('f-foot').value = ''; $('f-hg-type').value = '';
   state.advF = []; saveAdv();
   activePos.clear();
   document.querySelectorAll('.pos-node').forEach(n => n.classList.remove('on'));
@@ -4329,7 +4410,7 @@ checkSetupState();
 // Eerste gebruik (geen opgeslagen stand): secundaire secties dicht zodat de zijbalk op
 // één scherm past (progressive disclosure). Eigen klikgedrag wordt daarna onthouden.
 const rawSecs = localStorage.getItem('fmss_secs');
-const collapsedSecs = new Set(rawSecs ? JSON.parse(rawSecs) : ['presets', 'role', 'development', 'physical', 'financial', 'origin', 'availability']);
+const collapsedSecs = new Set(rawSecs ? JSON.parse(rawSecs) : ['presets', 'role', 'development', 'physical', 'financial', 'origin', 'homegrown', 'availability']);
 // Koppen zijn divs (de i18n-pass zet hun tekst); maak ze als knop bedienbaar met het
 // toetsenbord (Tab + Enter/Spatie) en meld open/dicht aan schermlezers.
 const asButton = (el, onActivate) => {
@@ -4382,6 +4463,7 @@ $('mgr-pick').addEventListener('change', () => {
   state._wageCeil = undefined;   // loonplafond is dat van jouw club
   renderClubBadge();
   renderMyTeamChips();
+  renderHomeGrownSection();
   // Deze dump hoort nu bij de gekozen carrière: opnieuw als momentopname aanbieden.
   try { localStorage.removeItem('fmss_hist_at'); } catch { }
   postHistorySnapshot();
@@ -4578,6 +4660,7 @@ function setMode(mode) {
   $('fg-physical').style.display = mode === 'staff' ? 'none' : '';
   $('f-wonderkid-row').style.display = mode === 'staff' ? 'none' : '';
   $('f-deals-row').style.display = mode === 'players' ? '' : 'none';   // akkoorden verbergen geldt alleen voor de spelerslijst
+  renderHomeGrownSection();
   renderDevSection();   // historie wordt alleen voor spelers bijgehouden
   renderIntakeBar();
   // Kolom bestaat niet in deze modus: anders sorteert de tabel stilzwijgend op een
