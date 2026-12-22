@@ -1028,7 +1028,7 @@ function gameNow() {
 
 // ---------- kolommen ----------
 const qClass = v => v == null ? '' : v >= 150 ? 'q5' : v >= 120 ? 'q4' : v >= 90 ? 'q3' : v >= 60 ? 'q2' : 'q1';
-const qHtml = v => v == null ? '<span class="dim">·</span>' : `<span class="${qClass(v)}">${v}</span>`;
+const qHtml = (v, cls = '') => v == null ? '<span class="dim">·</span>' : `<span class="${cls}${qClass(v)}">${v}</span>`;
 // contract-cel: amber als het contract bijna afloopt, als scouting-signaal
 function expiresHtml(p) {
   const m = monthsUntil(p.expires);
@@ -1052,7 +1052,7 @@ const PLAYER_COLS = [
   { key: 'nat', label: 'c_nat', get: p => natsLabel(p), w: 115 },
   { key: 'eu', label: 'EU', get: p => isEu(p) ? 1 : 0, render: p => isEu(p) ? `<span class="eu-yes">${icon('check', 12)}</span>` : '<span class="dim">–</span>', w: 42 },
   { key: 'ca', label: 'CA', num: true, get: p => p.ca, render: p => qHtml(p.ca), w: 56 },
-  { key: 'pa', label: 'PA', num: true, get: p => p.pa, render: p => qHtml(p.pa), w: 56 },
+  { key: 'pa', label: 'PA', num: true, get: p => p.pa, render: p => qHtml(p.pa, 'pa '), w: 56 },
   // Groei: null bij spelers zonder basislijn (nieuw of te dun record). Bewust géén 0, want
   // de sortering zet null onderaan; met 0 zouden newgens bovenin een stijgerslijst staan.
   { key: 'growth', label: 'c_growth', num: true, help: 'growthHint', get: caGrowth, render: p => growthHtml(p), w: 74 },
@@ -1080,7 +1080,7 @@ const STAFF_COLS = [
   { key: 'club', label: 'c_club', get: p => p.club || '', render: p => clubLabel(p) + dealSuffix(p), w: 175 },
   { key: 'nat', label: 'c_nat', get: p => natsLabel(p), w: 115 },
   { key: 'ca', label: 'CA', num: true, get: p => p.ca, render: p => qHtml(p.ca), w: 56 },
-  { key: 'pa', label: 'PA', num: true, get: p => p.pa, render: p => qHtml(p.pa), w: 56 },
+  { key: 'pa', label: 'PA', num: true, get: p => p.pa, render: p => qHtml(p.pa, 'pa '), w: 56 },
   { key: 'wage', label: 'c_wage', num: true, get: p => p.wage, fmt: fmtWage, w: 100 },
   { key: 'expires', label: 'c_expires', get: p => p.expires, fmt: fmtDate, tdCls: p => expiresHtml(p).cls, w: 110 },
   { key: 'clubRep', label: 'c_clubrep', num: true, get: p => p.clubRep || 0, defHidden: true, w: 85 },
@@ -1751,11 +1751,11 @@ function buildPitch() {
        <circle r="7.5"></circle><text>${pos}</text></g>`).join('');
   $('pitch-wrap').innerHTML =
     `<svg viewBox="0 0 100 104" xmlns="http://www.w3.org/2000/svg">
-       <rect x="1" y="1" width="98" height="102" rx="3" fill="#12301c" stroke="#2a2f62"/>
-       <line x1="1" y1="52" x2="99" y2="52" stroke="#2a4a34"/>
-       <circle cx="50" cy="52" r="10" fill="none" stroke="#2a4a34"/>
-       <rect x="30" y="1" width="40" height="14" fill="none" stroke="#2a4a34"/>
-       <rect x="30" y="89" width="40" height="14" fill="none" stroke="#2a4a34"/>
+       <rect x="1" y="1" width="98" height="102" rx="3" fill="var(--pitch)" stroke="var(--pitch-line)" stroke-opacity=".7"/>
+       <line x1="1" y1="52" x2="99" y2="52" stroke="var(--pitch-line)" stroke-opacity=".7"/>
+       <circle cx="50" cy="52" r="10" fill="none" stroke="var(--pitch-line)" stroke-opacity=".7"/>
+       <rect x="30" y="1" width="40" height="14" fill="none" stroke="var(--pitch-line)" stroke-opacity=".7"/>
+       <rect x="30" y="89" width="40" height="14" fill="none" stroke="var(--pitch-line)" stroke-opacity=".7"/>
        ${nodes}
      </svg>`;
   $('pitch-wrap').querySelectorAll('.pos-node').forEach(n => {
@@ -3406,17 +3406,17 @@ function buildCardModel(p) {
   const wk = isWonderkid(p);
   const tier = wk ? 'gold' : ca >= 150 ? 'elite' : ca >= 115 ? 'strong' : 'neutral';
 
-  const st = isFree(p) ? { t: L.sFree, c: '#959ac8' }
-    : p.notForSale ? { t: L.sNfs, c: '#959ac8' }
-    : p.setForRelease ? { t: L.sRel, c: '#e06060' }
-    : p.listed ? { t: L.sListed, c: '#e8a13c' }
-    : p.loanListed ? { t: L.sLoan, c: '#4aa3ff' }
+  const st = isFree(p) ? { t: L.sFree, c: '#abc1c5' }
+    : p.notForSale ? { t: L.sNfs, c: '#abc1c5' }
+    : p.setForRelease ? { t: L.sRel, c: '#ff9d94' }
+    : p.listed ? { t: L.sListed, c: '#ffb454' }
+    : p.loanListed ? { t: L.sLoan, c: '#7cc0ff' }
     : null;
 
   const wr = p.worldRep || 0;
   const rep = wr >= 6500 ? L.repW : wr >= 4500 ? L.repC : wr >= 2500 ? L.repN : L.repL;
   const ip = p.attrs ? p.attrs.InjuryProneness : 0;
-  const injury = ip > 0 ? (ip >= 14 ? { t: L.injH, c: '#e06060' } : ip >= 8 ? { t: L.injM, c: '#e8a13c' } : { t: L.injL, c: '#3fc56f' }) : null;
+  const injury = ip > 0 ? (ip >= 14 ? { t: L.injH, c: '#ff9d94' } : ip >= 8 ? { t: L.injM, c: '#ffb454' } : { t: L.injL, c: '#6ee26a' }) : null;
 
   const ev = estValue(p);
   const fee = feeEstimate(p);
@@ -3440,8 +3440,8 @@ function buildCardModel(p) {
   };
 }
 
-const CARD_TIER = { elite: '#3fc56f', strong: '#4aa3ff', neutral: '#c0c3e6', gold: '#f5c518' };
-const cardFmc = v => v >= 16 ? '#3fc56f' : v >= 11 ? '#e8a13c' : '#c0c3e6';
+const CARD_TIER = { elite: '#6ee26a', strong: '#7cc0ff', neutral: '#d3e0e2', gold: '#ffcc3e' };
+const cardFmc = v => v >= 16 ? '#6ee26a' : v >= 11 ? '#ffb454' : '#d3e0e2';
 function cardAlpha(hex, a) { const n = parseInt(hex.slice(1), 16); return `rgba(${n >> 16 & 255},${n >> 8 & 255},${n & 255},${a})`; }
 
 function drawPlayerCard(p) {
@@ -3450,7 +3450,7 @@ function drawPlayerCard(p) {
   cv.width = 1200; cv.height = 1600;
   const x = cv.getContext('2d');
   const W = 600, H = 800, g = 1;
-  const P = { bg2: '#1f2352', bd: '#2a2f62', tx: '#e9ebfa', mu: '#959ac8', gr: '#3fc56f', am: '#e8a13c', gd: '#f5c518' };
+  const P = { bg2: '#1c434c', bd: '#29505a', tx: '#f3f8f8', mu: '#abc1c5', gr: '#6ee26a', am: '#ffb454', gd: '#ffcc3e' };
   const T = CARD_TIER[d.tier], wk = d.wk;
   const A = cardAlpha, fmc = cardFmc;
   const F = (w, s) => `${w} ${s}px "Segoe UI", system-ui, sans-serif`;
@@ -3468,7 +3468,7 @@ function drawPlayerCard(p) {
       const cx0 = x0 + i * step;
       const f = Math.max(0, Math.min(1, val - i));
       const frac = f >= .75 ? 1 : f >= .25 ? .5 : 0;
-      starPath(cx0, cy, r); x.fillStyle = A('#0b0c24', .5); x.fill();
+      starPath(cx0, cy, r); x.fillStyle = A('#061a1f', .5); x.fill();
       x.strokeStyle = A(fillCol, .45); x.lineWidth = 1.25; x.stroke();
       if (frac > 0) {
         x.save(); starPath(cx0, cy, r); x.clip();
@@ -3484,7 +3484,7 @@ function drawPlayerCard(p) {
   x.clearRect(0, 0, W, H);
   x.textBaseline = 'alphabetic';
   x.save(); rr(0, 0, W, H, 20); x.clip();
-  let bg = x.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#1d1f4a'); bg.addColorStop(.45, '#171a3f'); bg.addColorStop(1, '#111330'); x.fillStyle = bg; x.fillRect(0, 0, W, H);
+  let bg = x.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#046152'); bg.addColorStop(.45, '#0d3a3c'); bg.addColorStop(1, '#0d282f'); x.fillStyle = bg; x.fillRect(0, 0, W, H);
   let rg = x.createRadialGradient(300, 180, 0, 300, 180, 420); rg.addColorStop(0, A(T, d.tier === 'neutral' ? .08 : .13)); rg.addColorStop(1, A(T, 0)); x.fillStyle = rg; x.fillRect(0, 0, W, H);
   if (wk) { x.save(); x.translate(300, 400); x.rotate(-.42); x.fillStyle = A(P.gd, .04); x.fillRect(-150, -620, 110, 1240); x.fillStyle = A(P.gd, .03); x.fillRect(10, -620, 34, 1240); x.restore(); }
   let tb = x.createLinearGradient(0, 0, W, 0); tb.addColorStop(0, A(T, 0)); tb.addColorStop(.12, A(T, .95)); tb.addColorStop(.88, A(T, .95)); tb.addColorStop(1, A(T, 0)); x.shadowColor = A(T, .6 * g); x.shadowBlur = 16 * g; x.fillStyle = tb; x.fillRect(0, 0, W, 5); x.shadowBlur = 0;
@@ -3533,14 +3533,14 @@ function drawPlayerCard(p) {
     gridHead(grp[0], x0, 250);
     grp[1].forEach(([nm, v], idx) => {
       const ry = rowY0 + idx * rowH;
-      if (idx % 2 === 0) { rr(x0 - 6, ry - 14, colW + 12, 19, 4); x.fillStyle = A('#0b0c24', .35); x.fill(); }
+      if (idx % 2 === 0) { rr(x0 - 6, ry - 14, colW + 12, 19, 4); x.fillStyle = A('#061a1f', .35); x.fill(); }
       // lange NL-labels ("Beheersing strafschopgebied") krimpen eerst, afkappen is laatste redmiddel
       x.textAlign = 'left'; const lsz = fit(nm, colW - 36, 10.5, 8.5, 600); x.font = F(600, lsz); x.fillStyle = A(P.tx, .72); x.fillText(trunc(nm, colW - 36), x0, ry);
       const vx = x0 + colW;
       if (v >= 16) {
         rr(vx - 28, ry - 13.5, 31, 18, 5); x.fillStyle = A(P.gr, v >= 18 ? .3 : .17); x.fill();
         if (v >= 18) { x.strokeStyle = A(P.gr, .5); x.lineWidth = 1; rr(vx - 28, ry - 13.5, 31, 18, 5); x.stroke(); }
-        x.textAlign = 'right'; x.font = F(800, 12.5); x.fillStyle = v >= 18 ? '#7ee2a0' : P.gr; x.fillText(String(v), vx - 5, ry);
+        x.textAlign = 'right'; x.font = F(800, 12.5); x.fillStyle = v >= 18 ? '#a4f0a0' : P.gr; x.fillText(String(v), vx - 5, ry);
       } else {
         x.textAlign = 'right'; x.font = F(v >= 11 ? 700 : 600, 12); x.fillStyle = v >= 11 ? P.am : A(P.mu, .95); x.fillText(String(v), vx - 5, ry);
       }

@@ -102,7 +102,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKNavigationDelegate, 
             DispatchQueue.main.async {
                 if alive { self.web.load(URLRequest(url: appURL)); return }
                 if attempt > 40 {
-                    self.web.loadHTMLString("<body style='background:#111330;color:#ddd;font:15px -apple-system;padding:40px'>" +
+                    self.web.loadHTMLString("<body style='background:#0d282f;color:#ddd;font:15px -apple-system;padding:40px'>" +
                         "FMSuperScout kon zijn lokale server niet starten. Zie ~/Library/Application Support/FMSuperScout/server.log.</body>", baseURL: nil)
                     return
                 }

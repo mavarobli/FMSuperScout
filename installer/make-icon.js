@@ -6,7 +6,7 @@ const path = require('path');
 const zlib = require('zlib');
 
 // Zelfde embleem en kleuren als app/logo.svg: de middencirkel (FM27-stijl, logo B).
-const LOGO_TOP = [110, 89, 204], LOGO_BOT = [63, 47, 143], WHITE = [255, 255, 255];
+const LOGO_TOP = [72, 165, 150], LOGO_BOT = [11, 112, 96], WHITE = [255, 255, 255], GOLD = [255, 204, 62];
 
 // Teken het embleem op een SS×size canvas (RGBA), daarna downsamplen.
 function drawBase(N) {
@@ -16,9 +16,9 @@ function drawBase(N) {
   const u = v => v / 64 * S;
   const rr = u(16);                       // hoekradius
   // Op icoonformaat (16/32 px) zijn de middellijn en een dunne ring niet leesbaar: dan
-  // een dikkere ring zonder lijn, net als het favicon-ontwerp.
+  // een dikkere ring en stip zonder lijn, net als app/favicon.svg.
   const small = N / 4 <= 32;
-  const ringR = small ? 15 : 14, ringW = small ? 4 : 2.5;
+  const ringR = small ? 16 : 14, ringW = small ? 4 : 2.5;
   for (let y = 0; y < N; y++) {
     for (let x = 0; x < N; x++) {
       // afgeronde vierkant-achtergrond (met rand-marge 2/64)
@@ -37,7 +37,7 @@ function drawBase(N) {
       if (!small && Math.abs(y - cy) < u(1)) { r = mix(r, 255, .28); g = mix(g, 255, .28); b = mix(b, 255, .28); }
       const dc = Math.hypot(x - cx, y - cy);
       if (Math.abs(dc - u(ringR)) < u(ringW)) { [r, g, b] = WHITE; }   // middencirkel
-      else if (!small && dc < u(4.5)) { [r, g, b] = WHITE; }          // middenstip
+      else if (dc < u(small ? 7 : 5.5)) { [r, g, b] = GOLD; }         // middenstip
       set(x, y, r, g, b, 255);
     }
   }

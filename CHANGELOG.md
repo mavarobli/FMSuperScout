@@ -5,6 +5,12 @@ new release is built, so the Unreleased section below is what the next release s
 
 ## [Unreleased]
 
+### Changed
+- **New colour theme**, taken from FM27's tactics screen: green top bar and filter panel,
+  neutral dark slate for the table and player profile, instead of indigo and violet. Logo, app
+  icon, player card image and installer follow. Bright green still only means "good";
+  potential (PA) and active filters are gold, and the positions on the filter pitch are soft mint grey.
+
 ## [1.7.5] - 2026-12-22
 
 FM 27.2 support. Windows only: no Mac build in this release, 1.7.4 stays the latest for Mac.

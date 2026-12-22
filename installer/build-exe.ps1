@@ -33,7 +33,7 @@ $viewer = Join-Path $stage 'viewer'
 New-Item -ItemType Directory -Force -Path "$viewer\app" | Out-Null
 
 # Viewer: alleen wat de tool nodig heeft
-foreach ($f in @('server.js', 'index.html', 'app.js', 'nations.js', 'style.css', 'logo.svg')) {
+foreach ($f in @('server.js', 'index.html', 'app.js', 'nations.js', 'style.css', 'logo.svg', 'favicon.svg')) {
   Copy-Item (Join-Path $repo "app\$f") -Destination "$viewer\app" -Force
 }
 foreach ($f in @('FMSuperScout.vbs', 'icon.ico')) {

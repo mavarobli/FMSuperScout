@@ -2,12 +2,12 @@
   <!-- Middencirkel: het hart van het veld, en tegelijk een vizier/lens (scouten). -->
   <defs>
     <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#6e59cc"/>
-      <stop offset="1" stop-color="#3f2f8f"/>
+      <stop offset="0" stop-color="#48a596"/>
+      <stop offset="1" stop-color="#0b7060"/>
     </linearGradient>
   </defs>
   <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#g)"/>
   <path d="M2 32h60" stroke="#fff" stroke-opacity=".28" stroke-width="2"/>
   <circle cx="32" cy="32" r="14" fill="none" stroke="#fff" stroke-width="5"/>
-  <circle cx="32" cy="32" r="4.5" fill="#fff"/>
+  <circle cx="32" cy="32" r="5.5" fill="#ffcc3e"/>
 </svg>

@@ -6,10 +6,10 @@ const fs = require('fs');
 const path = require('path');
 
 // App-kleuren (style.css)
-const BG_TOP = [0x11, 0x13, 0x30];      // --bg
-const BG_BOT = [0x1f, 0x23, 0x52];      // --bg3
-const ACCENT = [0x5b, 0x46, 0xb8];      // --accent (gedempt violet)
-const TEXT = [0xe9, 0xeb, 0xfa];
+const BG_TOP = [0x04, 0x61, 0x52];      // --side (groen paneel)
+const BG_BOT = [0x0d, 0x28, 0x2f];      // --bg (leisteen)
+const ACCENT = [0x7f, 0xd6, 0xc6];      // --accent-hi
+const TEXT = [0xf3, 0xf8, 0xf8];
 // Embleem-groen (zelfde als icon.ico)
 
 const mix = (a, b, t) => a + (b - a) * t;
@@ -25,10 +25,11 @@ function emblem(x, y, ox, oy, E) {
   const inY = Math.min(Math.max(ly, m + rr), E - m - rr);
   if (Math.hypot(lx - inX, ly - inY) > rr || lx < m || lx > E - m || ly < m || ly > E - m) return null;
   // Middencirkel (logo B), zelfde verloop als app/logo.svg.
-  let c = mix3([0x6e, 0x59, 0xcc], [0x3f, 0x2f, 0x8f], (lx + ly) / (2 * E));
+  let c = mix3([0x48, 0xa5, 0x96], [0x0b, 0x70, 0x60], (lx + ly) / (2 * E));
   const cx = u(32), cy = u(32), d = Math.hypot(lx - cx, ly - cy);
   if (Math.abs(ly - cy) < u(1)) c = mix3(c, [255, 255, 255], 0.28);
-  if (Math.abs(d - u(14)) < u(2.5) || d < u(4.5)) c = [255, 255, 255];
+  if (Math.abs(d - u(14)) < u(2.5)) c = [255, 255, 255];
+  else if (d < u(5.5)) c = [0xff, 0xcc, 0x3e];
   return c;
 }
 
