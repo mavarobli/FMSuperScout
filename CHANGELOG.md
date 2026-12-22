@@ -5,6 +5,18 @@ new release is built, so the Unreleased section below is what the next release s
 
 ## [Unreleased]
 
+## [1.7.5] - 2026-12-22
+
+FM 27.2 support.
+
+### Changed
+- **FM 27.2 supported.** The memory layout did not change in the 27.2 patch (checked on
+  27.2.1): same class offsets, and names, ages, CA/PA, attributes per position, contracts,
+  wages, values, loans and agreed transfers all check out against a running 27.2.1 save.
+  Across six scans of that save, PA stayed identical for every player and CA moved only in
+  small steps. The amber "calibrated for 27.1.x" warning is gone on 27.2; 27.0 and 27.1 stay
+  supported.
+
 ## [1.7.4] - 2026-11-20
 
 FM 27.1 support and a fix for "Access to the path is denied" scans.

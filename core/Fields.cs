@@ -139,12 +139,13 @@ internal sealed class Fields
 
     /// <summary>
     /// FM27 (Unity 6000.3, game_plugin.dll 27.x). De database-layout is vrijwel ongewijzigd
-    /// t.o.v. FM26; geverifieerd 02-11-2026 tegen een draaiende FM 27.0-save en 20-11-2026
-    /// tegen FM 27.1 (zelfde class-pieken, alle veld-offsets ongewijzigd).
+    /// t.o.v. FM26; geverifieerd 02-11-2026 tegen een draaiende FM 27.0-save, 20-11-2026
+    /// tegen FM 27.1 en 22-12-2026 tegen FM 27.2.1 (zelfde class-pieken, alle veld-offsets
+    /// ongewijzigd).
     /// </summary>
     public static readonly Fields FM27 = FM26.With(f =>
     {
-        f.Game = "FM27"; f.SupportedMajor = 27; f.VerifiedMinors = new[] { 0, 1 };
+        f.Game = "FM27"; f.SupportedMajor = 27; f.VerifiedMinors = new[] { 0, 1, 2 };
         f.HUMAN_MANAGER_OFFSET = 0x440;   // FM26: 0x450 (piekpaar 0x440/0x468 in het histogram)
     });
 

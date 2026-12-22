@@ -29,7 +29,7 @@ public static readonly Fields FM27 = FM26.With(f =>
 ```
 
 Een patch binnen dezelfde editie: pas de waarden van die layout aan. Blijft de layout gelijk
-(zoals 27.0 → 27.1), dan alleen de minor toevoegen aan `VerifiedMinors`.
+(zoals 27.0 → 27.1 → 27.2), dan alleen de minor toevoegen aan `VerifiedMinors`.
 
 Lees het histogram "Class-offsets (meta+4) met plausibele UID". De patronen die op
 26.3 golden en vrijwel zeker terugkomen:

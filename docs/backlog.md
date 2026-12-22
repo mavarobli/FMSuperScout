@@ -23,8 +23,9 @@ the old, longer backlog is in the git history.
 
 ## After FM patches
 
-- **FM 27.1** (20 November 2026): layout unchanged, checked on Windows. Still to check on the
-  Mac ("= gemeten ✓" in diagnostics, `docs/macos.md`).
+- **FM 27.1** (20 November 2026) and **FM 27.2** (27.2.1, checked 22 December 2026): layout
+  unchanged, checked on Windows. Still to check on the Mac ("= gemeten ✓" in diagnostics,
+  `docs/macos.md`).
 
 ## Known limitations
 
