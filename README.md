@@ -9,7 +9,7 @@
 <p align="center">
   <a href="https://github.com/mavarobli/FMSuperScout/releases/latest/download/FMSuperScout-Setup.exe"><strong>Download for Windows</strong></a>
   ·
-  <a href="https://github.com/mavarobli/FMSuperScout/releases/latest/download/FMSuperScout-Mac.dmg"><strong>Download for Mac</strong></a>
+  <a href="https://github.com/mavarobli/FMSuperScout/releases/download/v1.7.4/FMSuperScout-Mac.dmg"><strong>Download for Mac</strong></a>
   ·
   <a href="CHANGELOG.md">Changelog</a>
   ·
@@ -118,7 +118,7 @@ FMSuperScout for Mac works with the **Steam version of FM27** on macOS 13 or new
 Silicon and Intel Macs. It is new and has only been tested on one M1 Mac so far (Intel not at
 all), so reports, good or bad, are very welcome.
 
-1. Download **[FMSuperScout-Mac.dmg](https://github.com/mavarobli/FMSuperScout/releases/latest/download/FMSuperScout-Mac.dmg)**,
+1. Download **[FMSuperScout-Mac.dmg](https://github.com/mavarobli/FMSuperScout/releases/download/v1.7.4/FMSuperScout-Mac.dmg)**,
    open it and drag FMSuperScout to Applications.
 2. Open FMSuperScout. The first time macOS says it cannot check the app, because it is not
    signed with an Apple developer certificate. Go to **System Settings → Privacy & Security**,

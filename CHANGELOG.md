@@ -7,7 +7,7 @@ new release is built, so the Unreleased section below is what the next release s
 
 ## [1.7.5] - 2026-12-22
 
-FM 27.2 support.
+FM 27.2 support. Windows only: no Mac build in this release, 1.7.4 stays the latest for Mac.
 
 ### Changed
 - **FM 27.2 supported.** The memory layout did not change in the 27.2 patch (checked on
